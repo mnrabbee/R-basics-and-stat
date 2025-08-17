@@ -58,8 +58,8 @@ ggplot(data = possums, mapping = aes(x = totlngth)) +
 #scatterplot
 
 #creating histograms for taill and totlngth
-ggplot(data = possums, mapping = aes(x = totlngth, y =taill)) +
-  geom_point()+
+ggplot(data = possums, mapping = aes(x = totlngth, y =taill, color = Pop, shape = sex)) +
+  geom_point(size = 3, alpha = 0.75)+
   labs(x = "Total length", y = "Tail length")
 
 
