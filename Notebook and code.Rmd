@@ -15,17 +15,351 @@ When you save the notebook, an HTML file containing the code and output will be 
 The preview shows you a rendered HTML copy of the contents of the editor. Consequently, unlike *Knit*, *Preview* does not run any R code chunks. Instead, the output of the chunk when it was last run in the editor is displayed.
 
 
+5.1 Vectors
+
+c() function, which is short hand for “combine” or “concatenate”. c() is used to create vector.
+
+Creating a vector
+
 ```{r}
+x <- c(2,4,6,8)
+x
+typeof(x) #checking the type
+
+y <- c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE)
+y
+
+y <- c("TRUE", FALSE, FALSE, TRUE, TRUE, FALSE) #character + logical = character
+y
+
+y <- c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, 4, 5) #logical + integer = double
+
+y
+
+typeof(y)
+
+length(y)
+
+
+z <- c("How", "now", "brown", "cow")
+z
+
+typeof(z)
+
+length(z)
+
+```
+
+c() to concatenate two or more vectors together.
+
+```{r}
+x <- c(2,4,6,8)
+
+y <- c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE)
+
+xy <- c(x,y)
+
+xy
+
+a <- c(1,2,3,9)
+
+xa <- c(x, a)
+
+xa
+
+
+xz <- c(x, z)
+
+xz
+
+typeof(xz)
+
+```
+
+5.1.1 Vector Arithmetic
+
+Multiply with a number. Non-numeric vector can not be multiplied and produce error.
+
+```{r}
+x*2 
+
+xz*2 #Produce error as type of xz is character.
+```
+
+5.1.2 Vector recycling
+
+R `recycles’ the elements of the shorter vector to make the lengths conform.
+```{r}
+x <- c(2, 4, 6, 8, 10, 6)
+length(x)
+
+z <- c(1, 4, 7, 5)
+length(z)
+
+x + z # it creates a vector where total length is 6, constituted from 2+1, 4+4, 6+7, 8+5, 10+1(recycling begins from shorter(z) vector), 6+4 
+
+z <- c(1, 4, 7)
+
+x + z
+
+x-z
+z-x
+
+```
+
+5.1.3 Simple statistical functions for numeric vectors
+```{r}
+len.name <- c(7, 7, 6, 2, 9, 9, 7, 4, 10, 5)
+
+sum(len.name)
+min(len.name)
+max(len.name)
+mean(len.name)
+median(len.name)
+var(len.name) #variance
+sd(len.name) # standard deviation 
+summary(len.name) #all stat in one
+```
+
+5.1.4 Indexing Vectors
+```{r}
+x <- c(15, 16, 61, 80, 19)
+length(x)
+
+x[1]  # return the 1st element of x
+x[4]  # return the 4th element of x
+
+x[-1] # return all the elements of x except the first one
+x[-2] # return all the elements of x except the second one
+
+x[-c(1:3)]
+
+```
+
+5.1.5 Comparison operators applied to vectors
+
+```{r}
+x <- c(2, 4, 6, 8, 10, 12)
+x < 8  # returns TRUE for all elements lass than 8
+
+x > 4 & x < 10  # greater than 4 AND less than 10
+
+x[x > 4 & x < 10]
+
+x[x > 4]
+
+x[x < 4 | x > 8]  # less than four OR greater than 8
+
+x[x < 4 & x > 8]  # less than four OR greater than 8
+
+```
+
+5.1.7 Vector manipulation
+
+```{r}
+x <- c(2, 4, 6, 8, 10)
+x
+x[2] <- -4
+x
+x[c(1, 3, 5)]  <- 6
+x
+x <- c(2, 4, 6, 8, 10)
+x[x > 5] = 5 
+x
+
+```
+
+5.1.8 Vectors from regular sequences
+
+```{r}
+1:10  # create a vector with the integer values from 1 to 10 
+20:11  # a vector with the integer values from 20 to 11
+
+seq(1, 10)  # like 1:10
+
+seq(1, 10, by = 2) # 1:10, in steps of 2
+
+seq(2, 4, by = 0.3) # 2 to 4, in steps of 0.25
+
+# unique() returns the unique items in a vector
+
+x <- c(5, 2, 1,5, 2, 8, 8, 3)
+
+unique(x)
+
+sort(x) #sort a vector
+
+y <- rev(x) #return a vector in reverse order
+x
+y
+sort(x)
+x
+order(x)
+```
+
+```{r}
+students <- c("fred", "tabitha", "beatriz", "jose")
+class.ranking <- c(4, 2, 1, 3)
+students[order(class.ranking)]  # get the students sorted by their class.ranking
+students[class.ranking]
+
+students <- c("fred", "tabitha", "beatriz", "jose", c(1, 2))
+students
+
+```
+
+5.2 Lists
+
+```{r}
+l <- list('Bob', pi, 10)
+
+l <- list('Bob', pi, 10, list("foo", "bar", "baz", "qux"))
+
+l <- list('Bob', pi, 10, list("foo", "bar", "baz", list("a", "b", "d")))
+
+l
+str(l)
+
+lst <- list("1")
+
+lst[c(1)]
+
+l[-(1:3)]
+
+
+```
+
+Naming list elements
+
+```{r}
+p <- list(first.name='Alice', last.name="Qux", age=27, years.in.school=10)
+names(p)
+
+#accessing elecments
+p$first.name
+p$last.name
+```
+
+5.2.5 Changing and adding lists items
+
+```{r}
+suspect <- list(first.name = "unknown", 
+                last.name = "unknown", 
+                aka = "little")
+
+suspect[1] <- "Bio"
+suspect$last.name <- "Peer"
+suspect[[3]] <- "LITTLE"
+
+str(suspect)
+
+suspect$age <- 17  # add a new item named age
+suspect[[5]] <- "shepardess"   # create an unnamed item at position 5
+
+str(suspect)
+
+suspect[5]
+suspect[[5]]
+
+
+# add a new item at position seven?
+suspect[[7]] <- "wanted for sheep stealing"
+
+str(suspect)
+
+```
+
+5.2.6 Combining lists
+
+```{r}
+list.a <- list("little", "bo", "peep")
+list.b <- list("has lost", "her", "sheep")
+list.c <- c(list.a, list.b)
+list.c
+
+```
+
+5.2.7 Converting lists to vectors
+
+```{r}
+ex1 <- list(2, 4, 6, 8)
+
+unlist(ex1)
+
+ex2 <- list(2, 4, 6, c("bob", "fred"), list(1 + 0i, 'foo'))
+
+unlist(ex2)
+
+
 ```
 
 
-```{r}
-plot(cars)
-```
+convert a vector into a list using the as.list() function.
 
 ```{r}
+# Create a vector
+vec <- c(1, 2, 3, 4)
+
+# Convert vector to list
+lst <- as.list(vec)
+
+# Print the result
+print(vec)
+print(lst)
 
 ```
+
+5.3.1 Creating a data frame
+
+```{r}
+age <- c(30, 26, 21, 29, 25, 22, 28, 24, 23, 20)
+sex <- rep(c("M","F"), 5)
+wt.in.kg <- c(88, 76, 67, 66, 56, 74, 71, 60, 52, 72)
+
+df <- data.frame(age = age, sex = sex, wt = wt.in.kg)
+df
+
+typeof(df) # a list
+
+#To distinguish a data frame from a generic list, we have to ask about it’s “class”.
+
+class(df) #a data frame
+
+class(l) #list
+
+length(df)
+
+typeof(df$wt) #"double"
+
+typeof(df$sex) #"character"
+
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
